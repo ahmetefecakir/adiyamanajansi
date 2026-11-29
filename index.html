@@ -155,6 +155,13 @@ footer small{display:block;color:var(--soft);margin-top:.6rem;max-width:36ch}
 .rise{animation:rise .8s cubic-bezier(.16,1,.3,1) both}
 .rise.d2{animation-delay:.1s}.rise.d3{animation-delay:.2s}.rise.d4{animation-delay:.3s}
 @keyframes rise{from{transform:translateY(18px)}to{transform:none}}
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(27,21,17,.06);padding-bottom:env(safe-area-inset-bottom,0px)}
+.consent .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.2rem;padding-block:.9rem}
+.consent p{font-size:.88rem;color:var(--soft);max-width:70ch;min-width:0;flex:1 1 320px}
+.consent .acts{display:flex;gap:.5rem}
+.consent button{font:500 .88rem/1 var(--body);padding:.7rem 1.1rem;border-radius:100px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.consent button.ok{background:var(--accent);border-color:var(--accent);color:#fff}
+.cookie-link{background:none;border:0;padding:0;font:inherit;color:var(--soft);cursor:pointer;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -317,9 +324,39 @@ footer small{display:block;color:var(--soft);margin-top:.6rem;max-width:36ch}
       <a href="#anlar">Anlar</a>
       <a href="#katil">Katıl</a>
     </div>
-    <div class="copy"><span>© 2026 Adıyaman Ajansı · Sevdiğini Söyle</span><span>Adıyaman, Türkiye</span></div>
+    <div class="copy"><span>© 2026 Adıyaman Ajansı · Sevdiğini Söyle</span><span><button class="cookie-link" id="cookie-settings" type="button">Çerez tercihleri</button> · Adıyaman, Türkiye</span></div>
   </div>
 </footer>
+
+<div class="consent" id="consent" hidden>
+  <div class="wrap">
+    <p>Siteyi geliştirmek için ziyaret istatistiklerini Google Analytics çerezleriyle yalnızca onay verirseniz topluyoruz. Kişisel verileriniz satılmaz, reklam için kullanılmaz.</p>
+    <div class="acts">
+      <button type="button" id="consent-no">Reddet</button>
+      <button type="button" class="ok" id="consent-yes">Kabul et</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var GA='G-DQF4B0KTVF', KEY='aa_consent', bar=document.getElementById('consent');
+  function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+  function loadGA(){
+    if(window.__ga)return; window.__ga=1;
+    window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)};
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+    gtag('js',new Date()); gtag('config',GA,{anonymize_ip:true});
+    var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+GA; document.head.appendChild(s);
+  }
+  var c=get();
+  if(c==='yes')loadGA(); else if(c!=='no')bar.hidden=false;
+  document.getElementById('consent-yes').onclick=function(){set('yes');bar.hidden=true;loadGA()};
+  document.getElementById('consent-no').onclick=function(){set('no');bar.hidden=true};
+  document.getElementById('cookie-settings').onclick=function(){bar.hidden=false};
+})();
+</script>
 
 <script>
 document.addEventListener('contextmenu',e=>e.preventDefault());
