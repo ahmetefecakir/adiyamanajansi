@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://adiyamanajansi.com/sitemap.xml
+Sitemap: https://www.adiyamanajansi.com/sitemap.xml
