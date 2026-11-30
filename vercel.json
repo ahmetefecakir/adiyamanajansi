@@ -4,14 +4,7 @@
   "rewrites": [
     {
       "source": "/haber/:slug",
-      "destination": "/haber-:slug.html"
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/haber-:slug",
-      "destination": "/haber/:slug",
-      "permanent": true
+      "destination": "/haber-:slug"
     }
   ]
 }
